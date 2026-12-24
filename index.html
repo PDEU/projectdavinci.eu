@@ -1,2 +1,429 @@
-<title>projectdavinci.eu</title>
-<h1>ProjectDavinci.EU</h1>
+```html
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project DaVinci • Co přijde</title>
+    <meta name="description" content="Upoutávka na Project DaVinci – propojení umění, softwaru, umělé inteligence a vlastního hardwaru.">
+    <style>
+        /* Designové proměnné a barevná paleta */
+        :root {
+            --bg-main: #090b10;
+            --bg-card: #121620;
+            --bg-card-hover: #171c28;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            
+            /* Akcenty pro kategorie */
+            --accent-art: #f5b041;      /* Teplá zlatá */
+            --accent-art-glow: rgba(245, 176, 65, 0.15);
+            
+            --accent-soft: #a78bfa;     /* Fialová */
+            --accent-soft-glow: rgba(167, 139, 250, 0.15);
+            
+            --accent-hw: #2dd4bf;       /* Tyrkysová / Cyan */
+            --accent-hw-glow: rgba(45, 212, 191, 0.15);
+        }
+
+        /* Základní reset a typografie */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(45, 212, 191, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 20%, rgba(167, 139, 250, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 50% 80%, rgba(245, 176, 65, 0.05) 0%, transparent 45%);
+        }
+
+        /* Kontejner pro omezení šířky */
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Hero sekce */
+        header.hero {
+            padding: 5.5rem 0 4rem;
+            text-align: center;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.45rem 1rem;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 1.75rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-hw);
+            box-shadow: 0 0 10px var(--accent-hw);
+            animation: pulse 2.2s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.25rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 1.25rem;
+            background: linear-gradient(135deg, #ffffff 30%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p.subtitle {
+            font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+            color: var(--text-secondary);
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        /* Sekce hlavních kategorií */
+        .categories {
+            padding: 2rem 0 4rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 1.25rem;
+            padding: 2rem;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            opacity: 0.8;
+            transition: opacity 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background-color: var(--bg-card-hover);
+        }
+
+        /* Barevné odlišení karet */
+        .card.art::before { background: linear-gradient(90deg, transparent, var(--accent-art), transparent); }
+        .card.art:hover { border-color: rgba(245, 176, 65, 0.35); box-shadow: 0 12px 30px -10px var(--accent-art-glow); }
+
+        .card.soft::before { background: linear-gradient(90deg, transparent, var(--accent-soft), transparent); }
+        .card.soft:hover { border-color: rgba(167, 139, 250, 0.35); box-shadow: 0 12px 30px -10px var(--accent-soft-glow); }
+
+        .card.hw::before { background: linear-gradient(90deg, transparent, var(--accent-hw), transparent); }
+        .card.hw:hover { border-color: rgba(45, 212, 191, 0.35); box-shadow: 0 12px 30px -10px var(--accent-hw-glow); }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+        }
+
+        .art .icon-box { background: var(--accent-art-glow); color: var(--accent-art); border: 1px solid rgba(245, 176, 65, 0.25); }
+        .soft .icon-box { background: var(--accent-soft-glow); color: var(--accent-soft); border: 1px solid rgba(167, 139, 250, 0.25); }
+        .hw .icon-box { background: var(--accent-hw-glow); color: var(--accent-hw); border: 1px solid rgba(45, 212, 191, 0.25); }
+
+        .card h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .art h2 { color: var(--accent-art); }
+        .soft h2 { color: var(--accent-soft); }
+        .hw h2 { color: var(--accent-hw); }
+
+        .feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .feature-list li {
+            position: relative;
+            padding-left: 1.25rem;
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+        }
+
+        .feature-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .art .feature-list li::before { color: var(--accent-art); }
+        .soft .feature-list li::before { color: var(--accent-soft); }
+        .hw .feature-list li::before { color: var(--accent-hw); }
+
+        .feature-list strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Zvýrazněná sekce - Doteková kůže */
+        .spotlight {
+            padding: 1rem 0 5rem;
+        }
+
+        .spotlight-card {
+            background: linear-gradient(145deg, rgba(18, 22, 32, 0.95) 0%, rgba(13, 27, 32, 0.85) 100%);
+            border: 1px solid rgba(45, 212, 191, 0.28);
+            border-radius: 1.5rem;
+            padding: clamp(1.75rem, 4vw, 3rem);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px -20px rgba(45, 212, 191, 0.18);
+            transition: border-color 0.3s ease;
+        }
+
+        .spotlight-card:hover {
+            border-color: rgba(45, 212, 191, 0.5);
+        }
+
+        .spotlight-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent-hw);
+            background: var(--accent-hw-glow);
+            padding: 0.35rem 0.85rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(45, 212, 191, 0.3);
+            margin-bottom: 1rem;
+        }
+
+        .spotlight-card h2 {
+            font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+        }
+
+        .spotlight-lead {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 780px;
+            margin-bottom: 2rem;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .spec-item {
+            background: rgba(9, 11, 16, 0.55);
+            border: 1px solid var(--border-subtle);
+            border-radius: 1rem;
+            padding: 1.25rem;
+        }
+
+        .spec-item h3 {
+            font-size: 0.95rem;
+            color: var(--accent-hw);
+            margin-bottom: 0.45rem;
+            font-weight: 600;
+        }
+
+        .spec-item p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        /* Patička */
+        footer {
+            margin-top: auto;
+            border-top: 1px solid var(--border-subtle);
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* Jemné úpravy pro mobilní zařízení */
+        @media (max-width: 640px) {
+            header.hero {
+                padding: 4rem 0 2.75rem;
+            }
+            .card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hlavní Hero sekce -->
+    <header class="hero">
+        <div class="container">
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                Připravujeme • projectdavinci.eu
+            </div>
+            <h1>Project DaVinci</h1>
+            <p class="subtitle">
+                Upoutávka na to, co přijde – propojení umění, softwaru, umělé inteligence a vlastního hardwaru.
+            </p>
+        </div>
+    </header>
+
+    <main>
+        <!-- Přehled tří hlavních kategorií -->
+        <section class="categories">
+            <div class="container">
+                <div class="grid-3">
+                    
+                    <!-- Umělecké projekty -->
+                    <article class="card art">
+                        <div class="card-header">
+                            <div class="icon-box" aria-hidden="true">✦</div>
+                            <h2>Umělecké projekty</h2>
+                        </div>
+                        <ul class="feature-list">
+                            <li><strong>Hudební:</strong> vlastní skladby a konceptuální alba.</li>
+                            <li><strong>Knižní:</strong> sci-fi, povídky a poezie.</li>
+                            <li><strong>Krátké filmy:</strong> vizuální příběhy a animace.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Softwarové projekty -->
+                    <article class="card soft">
+                        <div class="card-header">
+                            <div class="icon-box" aria-hidden="true">⌘</div>
+                            <h2>Softwarové projekty</h2>
+                        </div>
+                        <ul class="feature-list">
+                            <li><strong>Utility:</strong> lehké, offline-first nástroje.</li>
+                            <li><strong>Tvorba a komunikace:</strong> aplikace pro kreativní práci i propojení lidí.</li>
+                            <li><strong>Umělá inteligence:</strong> vlastní nástroje a rozhraní pro práci s AI.</li>
+                            <li><strong>Hry:</strong> časem také zajímavé hry s využitím umělé inteligence a těchto technologií.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Hardwarové projekty -->
+                    <article class="card hw">
+                        <div class="card-header">
+                            <div class="icon-box" aria-hidden="true">◈</div>
+                            <h2>Hardwarové projekty</h2>
+                        </div>
+                        <ul class="feature-list">
+                            <li><strong>ESP32 a ESP32-S3:</strong> vývoj vlastních chytrých zařízení a senzorů.</li>
+                            <li><strong>UniHive:</strong> modulární hardwarové koncepty.</li>
+                            <li><strong>Lokální AI + Hardware:</strong> propojení lokální umělé inteligence běžící na serveru s počítačem a vlastním hardwarem (ESP32-S3).</li>
+                        </ul>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Zvýrazněná sekce pro hlavní hardwarový projekt -->
+        <section class="spotlight">
+            <div class="container">
+                <article class="spotlight-card">
+                    <span class="spotlight-tag">Hlavní hardwarový projekt</span>
+                    <h2>Doteková kůže</h2>
+                    <p class="spotlight-lead">
+                        Modulární senzorický oblek / postroj složený z částí, které si lze nasadit na tělo, ruce, nohy i další místa.
+                    </p>
+
+                    <div class="specs-grid">
+                        <div class="spec-item">
+                            <h3>Technický základ</h3>
+                            <p>Každý modul na bázi <strong>ESP32 / ESP32-S3</strong> snímá vždy <strong>14 kapacitních míst</strong> plus případné další dotekové, tlakové nebo spínací senzory.</p>
+                        </div>
+
+                        <div class="spec-item">
+                            <h3>Konektivita</h3>
+                            <p>Připravený návod a podpora pro bezdrátové připojení přes <strong>Bluetooth</strong> přímo k počítači nebo telefonu.</p>
+                        </div>
+
+                        <div class="spec-item">
+                            <h3>Protokol a aplikace Imp</h3>
+                            <p>Systém vysílá do počítače informaci, kde a jak ses dotkl/a vlastního těla. Zároveň slouží k předávání této informace někomu jinému (např. umělé inteligenci) přes aplikaci <strong>Imp</strong> jako prompt podle daného protokolu – s výčtem míst dotyku a časem i s naprogramovanými smajlíky a identifikátory.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Patička -->
+    <footer>
+        <div class="container">
+            <span>Project DaVinci</span> • Co přijde, to přijde
+        </div>
+    </footer>
+
+</body>
+</html>
+```
